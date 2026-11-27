@@ -1,0 +1,11 @@
+model_momentum = tf.keras.Sequential([
+    tf.keras.layers.Dense(1, activation='linear', kernel_regularizer=tf.keras.regularizers.l2(0.01), input_shape=(X_train.shape,))
+])
+
+optimizer_momentum = tf.keras.optimizers.SGD(learning_rate=0.01, momentum=0.9)
+model_momentum.compile(optimizer=optimizer_momentum, loss='hinge')
+
+model_momentum.fit(X_train, y_train, epochs=30, batch_size=32, verbose=0)
+
+preds = np.where(model_momentum.predict(X_test, verbose=0) >= 0, 1, -1).flatten()
+print(f"2. Momentum Accuracy: {np.mean(preds == y_test):.4f}")
