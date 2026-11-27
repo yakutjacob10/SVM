@@ -1,0 +1,12 @@
+model_gd = tf.keras.Sequential([
+    tf.keras.layers.Dense(1, activation='linear', kernel_regularizer=tf.keras.regularizers.l2(0.01), input_shape=(X_train.shape,))
+])
+
+optimizer_gd = tf.keras.optimizers.SGD(learning_rate=0.05)
+model_gd.compile(optimizer=optimizer_gd, loss='hinge')
+
+# لاحظ batch_size=len(X_train) هنا هي التي تجعله GD
+model_gd.fit(X_train, y_train, epochs=50, batch_size=len(X_train), verbose=0)
+
+preds = np.where(model_gd.predict(X_test, verbose=0) >= 0, 1, -1).flatten()
+print(f"1. GD (Batch) Accuracy: {np.mean(preds == y_test):.4f}")
