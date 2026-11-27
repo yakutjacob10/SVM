@@ -1,0 +1,11 @@
+model_adam = tf.keras.Sequential([
+    tf.keras.layers.Dense(1, activation='linear', kernel_regularizer=tf.keras.regularizers.l2(0.01), input_shape=(X_train.shape,))
+])
+
+optimizer_adam = tf.keras.optimizers.Adam(learning_rate=0.005)
+model_adam.compile(optimizer=optimizer_adam, loss='hinge')
+
+model_adam.fit(X_train, y_train, epochs=30, batch_size=32, verbose=0)
+
+preds = np.where(model_adam.predict(X_test, verbose=0) >= 0, 1, -1).flatten()
+print(f"5. Adam Accuracy: {np.mean(preds == y_test):.4f}")
