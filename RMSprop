@@ -1,0 +1,11 @@
+model_rmsprop = tf.keras.Sequential([
+    tf.keras.layers.Dense(1, activation='linear', kernel_regularizer=tf.keras.regularizers.l2(0.01), input_shape=(X_train.shape,))
+])
+
+optimizer_rmsprop = tf.keras.optimizers.RMSprop(learning_rate=0.005)
+model_rmsprop.compile(optimizer=optimizer_rmsprop, loss='hinge')
+
+model_rmsprop.fit(X_train, y_train, epochs=30, batch_size=32, verbose=0)
+
+preds = np.where(model_rmsprop.predict(X_test, verbose=0) >= 0, 1, -1).flatten()
+print(f"4. RMSprop Accuracy: {np.mean(preds == y_test):.4f}")
